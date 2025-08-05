@@ -77,13 +77,21 @@ const App = () => {
     setCart(productList);
     localStorage.setItem("cart", JSON.stringify(productList));
   }
-  
+
+  const checkout = () => {
+    let total = 0;
+    for(let i = 0; i < cart.length; i++) {
+      total += cart[i].price * cart[i].quantity;
+    }
+    alert(`Checkout - Subtotal: $ ${total.toFixed(2)}`);
+  }
+
   return (
     <div className="App">
       <Sizes selectedSizes={selectedSizes} setSize={setSize} />
       <Products products={products} sortProducts={sortProducts} addToCart={addToCart} />
       <Cart products={cart} changeQuantity={changeQuantity} />
-      <button onClick={() => { throw new Error("Generate Error: button clicked.")}}>Checkout</button>
+      <button onClick={checkout}>Checkout</button>
     </div>
   );
 }
